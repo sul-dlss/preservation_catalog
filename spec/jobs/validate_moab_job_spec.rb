@@ -17,6 +17,14 @@ describe ValidateMoabJob do
     allow(Dor::Services::Client).to receive(:object).with(druid).and_return(object_client)
   end
 
+  describe '#concurrency_key' do
+    let(:job) { described_class.new(druid) }
+
+    it 'keys on the druid' do
+      expect(job.concurrency_key).to eq("ValidateMoabJob/#{druid}")
+    end
+  end
+
   describe '#perform' do
     it 'uses full druid when it gets full druid' do
       job.perform(druid)

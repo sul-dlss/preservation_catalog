@@ -6,7 +6,7 @@ module Audit
   class ChecksumValidationJob < ApplicationJob
     queue_as :checksum_validation
 
-    limits_concurrency to: 1, key: ->(job) { job.arguments.first }, duration: 1.hour, on_conflict: :discard
+    limits_concurrency to: 1, key: ->(moab_record) { moab_record }, duration: 1.hour, on_conflict: :discard
 
     RETRIES = 5
 

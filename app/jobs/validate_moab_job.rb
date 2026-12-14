@@ -8,7 +8,7 @@
 class ValidateMoabJob < ApplicationJob
   queue_as :validate_moab_default
 
-  limits_concurrency to: 1, key: ->(job) { job.arguments.first }, duration: 1.hour, on_conflict: :discard
+  limits_concurrency to: 1, key: ->(druid) { druid }, duration: 1.hour, on_conflict: :discard
 
   attr_accessor :druid
 

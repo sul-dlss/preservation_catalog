@@ -6,6 +6,12 @@ describe Audit::ChecksumValidationJob do
   let(:job) { described_class.new(moab_record) }
   let(:moab_record) { create(:moab_record) }
 
+  describe '#concurrency_key' do
+    it 'keys on the MoabRecord' do
+      expect(job.concurrency_key).to eq("Audit::ChecksumValidationJob/MoabRecord/#{moab_record.id}")
+    end
+  end
+
   describe '#perform' do
     let(:validator) { instance_double(Audit::ChecksumValidationService) }
 

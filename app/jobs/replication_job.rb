@@ -4,7 +4,7 @@
 class ReplicationJob < ApplicationJob
   queue_as :replication
 
-  limits_concurrency to: 1, key: ->(job) { job.arguments.first }, duration: 3.days, on_conflict: :discard
+  limits_concurrency to: 1, key: ->(preserved_object) { preserved_object }, duration: 3.days, on_conflict: :discard
 
   def perform(preserved_object)
     preserved_object.populate_zipped_moab_versions!

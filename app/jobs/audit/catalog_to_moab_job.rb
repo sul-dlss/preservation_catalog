@@ -6,7 +6,7 @@ module Audit
   class CatalogToMoabJob < ApplicationJob
     queue_as :c2m
 
-    limits_concurrency to: 1, key: ->(job) { job.arguments.first }, duration: 1.hour, on_conflict: :discard
+    limits_concurrency to: 1, key: ->(moab_record) { moab_record }, duration: 1.hour, on_conflict: :discard
 
     # @param [MoabRecord] moab_record object to C2M check
     # @see Audit::CatalogToMoab#initialize
