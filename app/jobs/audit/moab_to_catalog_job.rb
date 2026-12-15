@@ -6,7 +6,7 @@ module Audit
   class MoabToCatalogJob < ApplicationJob
     queue_as :m2c
 
-    include UniqueJob
+    limits_concurrency to: 1, key: ->(root, druid) { "#{root.id}/#{druid}" }, duration: 1.hour, on_conflict: :discard
 
     # @param [MoabStorageRoot] root mount containing the Moab
     # @param [String] druid

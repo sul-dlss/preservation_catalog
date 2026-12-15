@@ -1,0 +1,27 @@
+default: &default
+  dispatchers:
+    - polling_interval: 1
+      batch_size: 500
+  workers:
+    - queues: [validate_moab_default]
+      threads: 3
+      processes: 1
+      polling_interval: 0.1
+    - queues: [m2c, c2m]
+      threads: 1
+      processes: 1
+      polling_interval: 0.1
+    - queues: [replication, moab_replication_audit]
+      threads: 3
+      processes: 1
+      polling_interval: 0.1
+    - queues: [checksum_validation]
+      threads: 1
+      processes: 2
+      polling_interval: 0.1
+
+development:
+  <<: *default
+
+test:
+  <<: *default

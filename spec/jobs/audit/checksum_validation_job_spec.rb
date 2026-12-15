@@ -6,6 +6,12 @@ describe Audit::ChecksumValidationJob do
   let(:job) { described_class.new(moab_record) }
   let(:moab_record) { create(:moab_record) }
 
+  describe '#concurrency_key' do
+    it 'keys on the MoabRecord' do
+      expect(job.concurrency_key).to eq("Audit::ChecksumValidationJob/MoabRecord/#{moab_record.id}")
+    end
+  end
+
   describe '#perform' do
     let(:validator) { instance_double(Audit::ChecksumValidationService) }
 
@@ -17,25 +23,6 @@ describe Audit::ChecksumValidationJob do
     it 'calls ChecksumValidationService#validate_checksums' do
       job.perform(moab_record)
       expect(validator).to have_received(:validate_checksums)
-    end
-  end
-
-  context 'a subclass with message(s) queued' do
-    around do |example|
-      old_adapter = described_class.queue_adapter
-      described_class.queue_adapter = :sidekiq
-      example.run
-      described_class.queue_adapter = old_adapter
-    end
-
-    let(:stats) { Sidekiq::Stats.new }
-
-    before { allow(described_class).to receive(:perform_later).and_call_original } # undo rails_helper block
-
-    it 'does not add duplicate messages' do
-      described_class.perform_later(moab_record)
-      expect { described_class.perform_later(moab_record) }
-        .not_to change(stats, :enqueued).from(1)
     end
   end
 end

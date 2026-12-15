@@ -69,4 +69,13 @@ RSpec.describe Audit::ReplicationAuditJob do
       expect(ResultsReporter).to have_received(:report_results).with(results:, logger: anything)
     end
   end
+
+  describe '#concurrency_key' do
+    let(:preserved_object) { build_stubbed(:preserved_object) }
+    let(:results_list) { [] }
+
+    it 'keys on the PreservedObject' do
+      expect(described_class.new(preserved_object).concurrency_key).to eq("Audit::ReplicationAuditJob/PreservedObject/#{preserved_object.id}")
+    end
+  end
 end

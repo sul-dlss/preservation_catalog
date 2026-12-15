@@ -19,4 +19,12 @@ RSpec.describe ReplicationJob do
     expect(Replication::ReplicateVersionService).to have_received(:call).with(preserved_object:, version: 1)
     expect(Replication::ReplicateVersionService).to have_received(:call).with(preserved_object:, version: 2)
   end
+
+  describe '#concurrency_key' do
+    let(:preserved_object) { build_stubbed(:preserved_object) }
+
+    it 'keys on the PreservedObject' do
+      expect(described_class.new(preserved_object).concurrency_key).to eq("ReplicationJob/PreservedObject/#{preserved_object.id}")
+    end
+  end
 end
