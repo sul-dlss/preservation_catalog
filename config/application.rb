@@ -52,9 +52,9 @@ module PreservationCatalog
     end
 
     # Allow running jobs to finish before SolidQueue workers are killed during deployment.
-    # Override with JOB_SHUTDOWN_TIMEOUT env var (value in seconds). Default: 345600 (96 hours).
+    # Override with JOB_SHUTDOWN_TIMEOUT env var (value in seconds). Default: 172_800 (48 hours).
     # Jobs that exceed this timeout will be retried via retry_on in ApplicationJob.
-    config.solid_queue.shutdown_timeout = ENV.fetch('JOB_SHUTDOWN_TIMEOUT', 345_600).to_i
+    config.solid_queue.shutdown_timeout = ENV.fetch('JOB_SHUTDOWN_TIMEOUT', 172_800).to_i
 
     # accept_request_filter omits OKComputer routes
     accept_proc = proc { |request| request.path.start_with?('/v1') }

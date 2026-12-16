@@ -12,12 +12,15 @@ set :deploy_to, "/opt/app/pres/#{fetch(:application)}"
 # Default value for :format is :airbrussh.
 # set :format, :airbrussh
 
+# db:prepare loads db/queue_schema.rb into the queue database only when that database is empty, and runs migrations on primary as usual.
+set :migration_command, 'db:prepare'
+
 # You can configure the Airbrussh format using :format_options.
 # These are the defaults.
 # set :format_options, command_output: true, log_file: "log/capistrano.log", color: :auto, truncate: :auto
 
 # Default value for :linked_files is []
-append :linked_files, 'config/database.yml'
+append :linked_files, 'config/queue.yml'
 
 # Default value for linked_dirs is []
 append :linked_dirs, 'log', 'config/settings', 'tmp/pids', 'vendor/bundle'
@@ -47,6 +50,9 @@ task :db_seed do
     end
   end
 end
+
+set :solid_queue_systemd_role, :worker
+set :solid_queue_systemd_use_hooks, true
 
 # configure capistrano-rails to work with propshaft instead of sprockets
 # (we don't have public/assets/.sprockets-manifest* or public/assets/manifest*.*)

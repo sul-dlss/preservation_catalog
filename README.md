@@ -137,7 +137,7 @@ curl -H 'Authorization: Bearer eyJhbGcxxxxx.eyJzdWIxxxxx.lWMJ66Wxx-xx' http://lo
 
 - The PostgreSQL database is the catalog of metadata about preserved SDR content, both on premises and in the cloud.  Database-level constraints are used heavily for keeping data clean and consistent.
 
-- Background jobs (using ActiveJob/SolidQueue) perform the audit and replication work. SolidQueue uses the existing PostgreSQL database — no separate Redis instance is required.
+- Background jobs (using ActiveJob/SolidQueue) perform the audit and replication work. SolidQueue uses a PostgreSQL database — no separate Redis instance is required.
 
 - Cron jobs (defined in `config/schedule.rb`) handle periodic scheduling of audit jobs, temp space cleanup, etc. Recurring job configuration is in `config/recurring.yml`.
 
