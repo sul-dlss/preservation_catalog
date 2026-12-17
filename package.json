@@ -9,7 +9,7 @@
     "nodemon": "^3.1.11",
     "postcss": "^8.5.15",
     "postcss-cli": "^11.0.1",
-    "sass": "^1.97.2"
+    "sass": "~1.109.0"
   },
   "scripts": {
     "build:css:compile": "sass ./app/assets/stylesheets/application.bootstrap.scss:./app/assets/builds/application.css --no-source-map --load-path=node_modules",
